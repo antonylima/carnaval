@@ -1,0 +1,17 @@
+# Impede o acesso direto ao arquivo de credenciais.
+<Files ".env">
+    Require all denied
+</Files>
+
+# Compatibilidade com versões antigas do Apache.
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.env">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^\.env">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
