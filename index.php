@@ -8,7 +8,7 @@ try {
         "SELECT nome, data_evento, hora, bairro, local
          FROM eventos
          WHERE data_evento >= CURDATE()
-         ORDER BY data_evento ASC, hora ASC"
+         ORDER BY data_evento ASC, id ASC"
     );
 
     $diasSemana = [
