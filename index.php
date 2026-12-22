@@ -713,14 +713,7 @@ try {
   <script>
     const eventos = <?php echo json_encode($eventos, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
 
-    // Filtrar eventos passados
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const todayIso = `${year}-${month}-${day}`;
-
-    eventos = eventos.filter(e => e.dataIso >= todayIso);
+    // Os eventos passados já são excluídos pela consulta SQL.
 
     eventos.sort((a, b) => a.dataIso.localeCompare(b.dataIso));
 
