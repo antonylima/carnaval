@@ -6,7 +6,7 @@ try {
     $pdo = conectarBanco();
     $consulta = $pdo->query(
         "SELECT nome, data_evento, hora, bairro, local
-         FROM eventos
+         FROM carnaval
          WHERE data_evento >= CURDATE()
          ORDER BY data_evento ASC, id ASC"
     );
