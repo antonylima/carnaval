@@ -7,7 +7,7 @@
  * (a InfinityFree bloqueia conexão MySQL de saída).
  *
  * Credenciais: arquivo .env ao lado deste arquivo (ou um nível acima, fora
- * da pasta pública, se preferir), no mesmo formato do db.php:
+ * da pasta pública, se preferir), com as chaves:
  *   DB_HOST, DB_PORT (opcional, padrão 3306), DB_NAME, DB_USER, DB_PASS
  *
  * Resposta: lista JSON de objetos {nome, data_evento, hora, bairro, local}.
