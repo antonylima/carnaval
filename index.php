@@ -365,18 +365,18 @@ try {
     /* Grid de Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-      gap: clamp(15px, 3vw, 20px);
-      margin-top: clamp(20px, 4vw, 30px);
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+      gap: 12px;
+      margin-top: 16px;
     }
 
     .card {
       background: var(--card-bg);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
       transition: transform 0.2s, box-shadow 0.2s;
-      border-left: 5px solid var(--primary);
+      border-left: 4px solid var(--primary);
       border-top: 2px solid var(--accent);
       display: flex;
       flex-direction: column;
@@ -396,7 +396,7 @@ try {
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-3px);
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
     }
 
@@ -405,76 +405,107 @@ try {
     }
 
     .card-header {
-      padding: clamp(12px, 3vw, 15px);
-      background-color: #fff;
-      border-bottom: 1px solid #eee;
+      padding: 10px 12px 4px;
     }
 
     .card-date {
-      font-size: clamp(0.75rem, 2vw, 0.8rem);
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: var(--secondary);
       font-weight: bold;
-      margin-bottom: 5px;
+      margin-bottom: 2px;
     }
 
     .card-title {
-      font-size: clamp(1.1rem, 3vw, 1.25rem);
+      font-size: 1.05rem;
       font-weight: bold;
       color: var(--primary);
-      line-height: 1.3;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
     }
 
+    /* Horário e bairro dividem a primeira linha; local ocupa a largura toda */
     .card-body {
-      padding: clamp(12px, 3vw, 15px);
+      padding: 4px 12px 10px;
       flex-grow: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 10px;
+      align-items: center;
+      align-content: start;
+    }
+
+    .card-body .info-row:nth-child(1) {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .card-body .info-row:nth-child(2) {
+      grid-column: 1 / -1;
+      grid-row: 2;
     }
 
     .info-row {
       display: flex;
-      align-items: flex-start;
-      margin-bottom: 10px;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .info-row > div {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 5px;
+      min-width: 0;
     }
 
     .info-icon {
       flex-shrink: 0;
       color: var(--primary);
+      width: 16px;
+      height: 16px;
     }
 
     .info-text {
-      font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+      font-size: 0.9rem;
       color: #555;
-      line-height: 1.4;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
     }
 
     .info-label {
       font-weight: bold;
-      display: block;
-      font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+      font-size: 0.68rem;
+      letter-spacing: 0.4px;
       color: #888;
-      margin-bottom: 2px;
+      white-space: nowrap;
     }
 
     .badge {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
       display: inline-block;
-      padding: 5px 10px;
+      padding: 3px 8px;
       background: linear-gradient(135deg, var(--tertiary), var(--purple));
       color: white;
       border-radius: 20px;
-      font-size: clamp(0.75rem, 2vw, 0.8rem);
+      font-size: 0.72rem;
       font-weight: bold;
-      margin-top: 10px;
+      white-space: nowrap;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
 
     .card-actions {
+      grid-column: 1 / -1;
+      grid-row: 3;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 15px;
-      padding-top: 15px;
+      gap: 8px;
+      margin-top: 2px;
+      padding-top: 8px;
       border-top: 1px solid #eee;
     }
 
@@ -482,10 +513,11 @@ try {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px;
+      padding: 7px 8px;
+      min-height: 38px;
       border-radius: 6px;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: bold;
       transition: transform 0.2s, opacity 0.2s;
       gap: 6px;
@@ -548,7 +580,8 @@ try {
 
     @media (min-width: 1024px) {
       .grid {
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 14px;
       }
     }
 
@@ -590,6 +623,10 @@ try {
 
       .info-text {
         color: #bbb;
+      }
+
+      .card-actions {
+        border-top-color: rgba(255, 255, 255, 0.12);
       }
     }
   </style>
