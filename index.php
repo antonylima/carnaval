@@ -1,15 +1,37 @@
 <?php
 require_once __DIR__ . '/visitas.php';
-require_once __DIR__ . '/db.php';
 
+// Os eventos vêm da API na Hostinger (api/eventos.php), por HTTPS: a
+// InfinityFree bloqueia conexão MySQL de saída, então o site não conecta
+// direto no banco. A URL da API fica no .env, na chave API_URL.
 try {
-    $pdo = conectarBanco();
-    $consulta = $pdo->query(
-        "SELECT nome, data_evento, hora, bairro, local
-         FROM carnaval
-         WHERE data_evento >= CURDATE()
-         ORDER BY data_evento ASC, id ASC"
-    );
+    $arquivoEnv = __DIR__ . '/.env';
+    $config = is_file($arquivoEnv)
+        ? parse_ini_file($arquivoEnv, false, INI_SCANNER_RAW)
+        : false;
+    $apiUrl = is_array($config) ? trim((string) ($config['API_URL'] ?? '')) : '';
+
+    if ($apiUrl === '') {
+        throw new RuntimeException('API_URL ausente no .env.');
+    }
+
+    $contexto = stream_context_create([
+        'http' => [
+            'timeout' => 8,
+            'ignore_errors' => true,
+            'header' => "Accept: application/json\r\n",
+        ],
+    ]);
+    $resposta = @file_get_contents($apiUrl, false, $contexto);
+
+    if ($resposta === false) {
+        throw new RuntimeException('Não foi possível buscar a programação na API.');
+    }
+
+    $linhas = json_decode($resposta, true);
+    if (!is_array($linhas)) {
+        throw new RuntimeException('Resposta inválida da API de eventos.');
+    }
 
     $diasSemana = [
         'Sunday' => 'Domingo',
@@ -22,7 +44,10 @@ try {
     ];
 
     $eventos = [];
-    while ($evento = $consulta->fetch(PDO::FETCH_ASSOC)) {
+    foreach ($linhas as $evento) {
+        if (!is_array($evento) || !isset($evento['nome'], $evento['data_evento'], $evento['hora'], $evento['bairro'], $evento['local'])) {
+            throw new RuntimeException('Evento inválido na resposta da API.');
+        }
         $data = new DateTimeImmutable($evento['data_evento']);
         $eventos[] = [
             'nome' => $evento['nome'],
