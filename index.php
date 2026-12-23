@@ -365,7 +365,7 @@ try {
     /* Grid de Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
       gap: 12px;
       margin-top: 16px;
     }
@@ -405,11 +405,11 @@ try {
     }
 
     .card-header {
-      padding: 10px 12px 4px;
+      padding: 11px 14px 4px;
     }
 
     .card-date {
-      font-size: 0.72rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--secondary);
@@ -418,7 +418,7 @@ try {
     }
 
     .card-title {
-      font-size: 1.05rem;
+      font-size: 1.3rem;
       font-weight: bold;
       color: var(--primary);
       line-height: 1.25;
@@ -427,7 +427,7 @@ try {
 
     /* Horário e bairro dividem a primeira linha; local ocupa a largura toda */
     .card-body {
-      padding: 4px 12px 10px;
+      padding: 5px 14px 11px;
       flex-grow: 1;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -464,12 +464,12 @@ try {
     .info-icon {
       flex-shrink: 0;
       color: var(--primary);
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
     }
 
     .info-text {
-      font-size: 0.9rem;
+      font-size: 1.05rem;
       color: #555;
       line-height: 1.3;
       overflow-wrap: anywhere;
@@ -477,7 +477,7 @@ try {
 
     .info-label {
       font-weight: bold;
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       letter-spacing: 0.4px;
       color: #888;
       white-space: nowrap;
@@ -488,11 +488,11 @@ try {
       grid-row: 1;
       justify-self: end;
       display: inline-block;
-      padding: 3px 8px;
+      padding: 4px 10px;
       background: linear-gradient(135deg, var(--tertiary), var(--purple));
       color: white;
       border-radius: 20px;
-      font-size: 0.72rem;
+      font-size: 0.85rem;
       font-weight: bold;
       white-space: nowrap;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -514,10 +514,10 @@ try {
       align-items: center;
       justify-content: center;
       padding: 7px 8px;
-      min-height: 38px;
+      min-height: 42px;
       border-radius: 6px;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       font-weight: bold;
       transition: transform 0.2s, opacity 0.2s;
       gap: 6px;
@@ -580,7 +580,7 @@ try {
 
     @media (min-width: 1024px) {
       .grid {
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
         gap: 14px;
       }
     }
