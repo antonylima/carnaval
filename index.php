@@ -711,7 +711,7 @@ try {
   </div>
 
   <script>
-    const eventos = <?php echo json_encode($eventos, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
+    const eventos = <?php echo json_encode($eventos, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE) ?: '[]'; ?>;
 
     // Os eventos passados já são excluídos pela consulta SQL.
 
